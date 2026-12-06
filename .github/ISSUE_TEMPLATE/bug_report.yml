@@ -1,0 +1,73 @@
+name: Bug report
+description: Something is broken, wrong or looks bad
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. **Please remove private information** (public IP, Wi-Fi name, MAC addresses,
+        app names you do not want to share) from anything you paste or attach.
+  - type: input
+    id: version
+    attributes:
+      label: NETPULSE version
+      description: Output of `python netpulse.py --version`
+      placeholder: netpulse 2.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [Windows 11, Windows 10, Linux, macOS, Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: terminal
+    attributes:
+      label: Terminal
+      options: [Windows Terminal, PowerShell console, CMD console, VS Code terminal, iTerm2, GNOME Terminal / Konsole, Other]
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      description: Output of `python --version`
+      placeholder: Python 3.12.4
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect to see instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. python netpulse.py --eco
+        2. Press 2 then m
+        3. ...
+  - type: input
+    id: size
+    attributes:
+      label: Terminal size (columns x rows)
+      placeholder: 120 x 30
+  - type: textarea
+    id: shot
+    attributes:
+      label: Screenshot or error output
+      description: Paste the traceback or drag an image here. The footer of the screen shows the last error, if any.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched the existing issues and this has not been reported yet
+          required: true
+        - label: I removed private information from everything I attached
+          required: true
